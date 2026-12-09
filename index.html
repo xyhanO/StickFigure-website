@@ -1,12 +1,152 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171918"><meta name="description" content="StickFigure: Enabling Pose-Only IoT Cameras for Privacy-Preserving Edge Vision. Research from The University of Hong Kong."><title>StickFigure — Pose-only edge vision</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261026-6"></head><body>
-<a class="skip" href="#about">Skip to content</a><header class="site-header wrap"><a class="wordmark" href="#home">StickFigure</a><nav aria-label="Main navigation"><a href="#motivation">Motivation</a><a href="#method">System</a><a href="#results">Results</a><a href="assets/StickFigure.pdf" target="_blank" rel="noopener">Paper ↗</a></nav></header>
-<main><section id="home" class="hero"><div class="hero-copy wrap"><h1>See the motion.<br>Keep the privacy.</h1><p class="subtitle">Enabling Pose-Only IoT Cameras<br>for Privacy-Preserving Edge Vision</p><p class="authors"><a href="mailto:xiaoyuanh@connect.hku.hk">Aveline Xiaoyuan Han</a><span>·</span><a href="https://cswu.me/" target="_blank" rel="noopener">Chenshu Wu</a></p><p class="affiliation">The University of Hong Kong</p><div class="actions"><a class="button primary" href="assets/StickFigure.pdf" target="_blank" rel="noopener">Read the paper <span>↗</span></a><a class="button plain" href="#method">Discover the system <span>↓</span></a></div></div></section>
-<section id="motivation" class="section wrap motivation-section"><div class="motivation-title"><h2>Privacy is the barrier.</h2><p>Video-based care can capture more than an activity.</p></div><div class="survey-stats"><article><span class="survey-icon" aria-hidden="true">◉</span><strong>4.71<span>/6</span></strong><h3>Privacy invasion</h3><p>Concern during intimate-activity monitoring</p></article><article><span class="survey-icon" aria-hidden="true">⚿</span><strong>4.49<span>/6</span></strong><h3>Data misuse</h3><p>Concern during intimate-activity monitoring</p></article></div><p class="survey-source">Mean agreement, 1–6 scale (higher = stronger concern). Online survey, N=146. <a href="https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2023.1186944/full" target="_blank" rel="noopener">Maidhof et al., 2023 ↗</a></p><div class="privacy-keywords"><div><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="22" r="12"/><path d="M10 58v-5c0-12 10-19 22-19s22 7 22 19v5M27 21h1m8 0h1M28 27q4 3 8 0"/></svg><h3>Identity</h3><p>Faces · Expressions</p></div><div><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10l-15 9 8 15 7-4v27h24V30l7 4 8-15-15-9q-12 12-24 0ZM21 30v-9m24 9v-9"/></svg><h3>Intimacy</h3><p>Clothes · Personal care</p></div><div><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 29L32 8l25 21M14 25v33h36V25M27 58V39h11v19M20 32h5m16 0h5M5 58h54"/></svg><h3>Home</h3><p>Family · Private spaces</p></div></div><div class="motivation-answer"><span aria-hidden="true">↓</span><h3>Keep RGB local.<br>Share only the pose.</h3><p>Less appearance exposure. Motion can still be sensitive.</p></div></section>
-<section id="about" class="section wrap"><div class="section-heading"><div><h2>Only the skeleton leaves.</h2></div><p>On-device vision. Compact output. Useful activity sensing.</p></div><div class="numbers"><div><strong>107<span> ms</span></strong><p>p95 pose latency</p><small>STM32H753 MCU</small></div><div><strong>76<span> bytes</span></strong><p>One skeleton record</p><small>12 joints · fixed-format SFSK</small></div><div><strong>248.64<span> KiB</span></strong><p>Peak activation memory</p><small>Model activations only</small></div></div></section>
-<section id="method" class="section wrap"><div class="section-heading"><div><h2>How it works.</h2></div><p>📷 Local RGB → 🦴 Skeleton stream → 🚶 Activity recognition</p></div><div class="system-diagram" role="group" aria-label="System overview"><div class="camera-boundary"><div class="boundary-label"><span class="status-dot"></span> On the camera <span>Trusted boundary</span></div><div class="camera-process"><div class="process-step capture"><div class="camera-icon"><svg viewBox="0 0 80 65" aria-hidden="true"><rect x="9" y="16" width="62" height="42" rx="7"/><path d="M26 16l7-9h14l7 9"/><circle cx="40" cy="36" r="12"/></svg></div><h3>Capture</h3><p>Local RGB frames</p></div><div class="diagram-arrow">→</div><div class="process-step infer"><div class="network-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Estimate & refine</h3><p>Compact pose model</p></div></div><div class="boundary-foot">Raw frames stay local and ephemeral</div></div><div class="export-arrow"><span>76 B</span><b>→</b><small>SFSK record</small></div><div class="output-stage"><svg class="pose" viewBox="0 0 150 190" aria-label="12-joint skeleton" role="img"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M48 49L100 49L89 102H60ZM48 49L32 82L16 67M100 49L118 80L134 58M60 102L48 140L38 176M89 102L104 140L115 176"/></g><g fill="currentColor"><circle cx="48" cy="49" r="4"/><circle cx="100" cy="49" r="4"/><circle cx="32" cy="82" r="4"/><circle cx="16" cy="67" r="4"/><circle cx="118" cy="80" r="4"/><circle cx="134" cy="58" r="4"/><circle cx="60" cy="102" r="4"/><circle cx="89" cy="102" r="4"/><circle cx="48" cy="140" r="4"/><circle cx="38" cy="176" r="4"/><circle cx="104" cy="140" r="4"/><circle cx="115" cy="176" r="4"/></g></svg><h3>12-joint skeleton</h3><p>Geometry, without RGB</p></div><div class="recognition"><span>↓</span><p>Downstream activity recognition</p><div><span>Standing</span><span>Sitting</span><span>Moving</span></div></div></div>
-<div class="method-notes"><article><span class="method-icon" aria-hidden="true">▦</span><h3>Memory-aware</h3><p>Narrow early stages · Expand after downsampling</p></article><article><span class="method-icon" aria-hidden="true">⌁</span><h3>Motion-aware</h3><p>Visual features + Arm geometry → Refined joints</p></article><article><span class="method-icon" aria-hidden="true">◴</span><h3>Scene-aware</h3><p>One empty-scene snapshot · Wake on motion</p></article></div></section>
-<section id="results" class="section wrap"><div class="section-heading"><div><h2>Results.</h2></div><p>Two benchmarks. One real-world deployment.</p></div><div class="own-results"><article class="dataset-result"><div class="dataset-heading"><h3>NTU RGB+D</h3><span>FP32 evaluation</span></div><div class="dataset-metrics"><div><strong>78.40<span>%</span></strong><p>Pose PCK@0.10</p></div><div><strong>74.99<span>%</span></strong><p>HAR Top-1 accuracy</p><small>±1.06% · three-seed mean</small></div></div></article><article class="dataset-result"><div class="dataset-heading"><h3>Penn Action</h3><span>FP32 evaluation</span></div><div class="dataset-metrics"><div><strong>77.18<span>%</span></strong><p>Pose PCK@0.10</p></div><div><strong>87.46<span>%</span></strong><p>HAR Top-1 accuracy</p><small>±0.12% · three-seed mean</small></div></div></article></div><p class="chart-source">FP32 pose · HAR mean ± s.d., three seeds.</p><div class="deployment own-deployment"><div class="deployment-copy"><h3>In a real room.</h3><p>~40 minutes · One participant · Four activity states</p></div><div class="deployment-metrics"><div><strong>96.45<span>%</span></strong><p>Activity macro-F1</p></div><div><strong>3.15<span>%</span></strong><p>Mean absolute activity-duration error</p></div><p class="chart-source">Measured on the annotated session.</p></div></div></section>
-<section id="case-study" class="section wrap case-study"><div class="section-heading"><div><h2>Three days.<br>Everyday motion.</h2></div><p>🏠 Fixed camera · One older adult<br>☀️ Three daytime monitoring sessions</p></div><div class="case-days" aria-label="Activity-state transitions per hour for StickFigure across three days"><article><span class="case-day">☀️ Day 1</span><strong>98.6</strong><p>state transitions / hour</p></article><article><span class="case-day">☀️ Day 2</span><strong>105.4</strong><p>state transitions / hour</p></article><article><span class="case-day">☀️ Day 3</span><strong>103.0</strong><p>state transitions / hour</p></article></div><div class="case-takeaway"><span aria-hidden="true">🦴</span><p>From pose streams to daily activity patterns.</p><a class="inline-link" href="assets/StickFigure.pdf" target="_blank" rel="noopener">Explore the case study ↗</a></div><p class="case-note">Descriptive monitoring results; no dense ground-truth labels. Accuracy is evaluated in the separate annotated session above.</p></section>
-<section id="demo" class="section wrap demo-section"><div class="section-heading"><div><h2>Built for<br>the camera.</h2></div><p>STM32H753 + OV2640 · On-device pose extraction</p></div><div class="demo-layout"><div class="platform-note"><h3>Full inference<br>when motion starts.</h3><p>💤 Inactive → Low-power checks<br>🚶 Motion → Pose inference</p><div class="platform-number"><strong>~63<span>%</span></strong><p>Lower MCU-side current<br>during inactive periods</p></div></div><div class="hardware-facts"><h3>STM32H753</h3><dl><div><dt>Processor</dt><dd>Arm Cortex-M7 · 480 MHz</dd></div><div><dt>Image sensor</dt><dd>OV2640</dd></div><div><dt>Pose model</dt><dd>294.3K parameters</dd></div><div><dt>Computation</dt><dd>29.56M MACs / frame</dd></div></dl><a class="inline-link" href="assets/StickFigure.pdf" target="_blank" rel="noopener">View hardware & experiments ↗</a></div></div></section>
-<section id="resources" class="section wrap paper-section"><div><h2>StickFigure</h2><p>Enabling Pose-Only IoT Cameras<br>for Privacy-Preserving Edge Vision</p></div><div class="resource-downloads"><a class="button primary" href="assets/StickFigure.pdf" target="_blank" rel="noopener">Read the manuscript <span>↗</span></a><a class="button poster-link" href="assets/StickFigure-WiP-Poster.pdf" target="_blank" rel="noopener">View the poster <span>↗</span></a><p>MobiCom 2026 WiP poster · preliminary results</p></div></section></main><footer class="wrap"><a class="wordmark" href="#home">StickFigure</a><p>Aveline Xiaoyuan Han · Chenshu Wu<br>The University of Hong Kong</p><a href="https://github.com/xyhanO/StickFigure-website" target="_blank" rel="noopener">Website source ↗</a></footer><script src="script.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <meta name="description" content="StickFigure turns camera frames into 12-joint skeleton streams on an STM32 microcontroller for privacy-aware indoor sensing.">
+  <meta property="og:title" content="StickFigure — Pose-only IoT cameras">
+  <meta property="og:description" content="On-camera pose estimation on STM32H753, with a compact skeleton stream for downstream activity recognition.">
+  <meta property="og:image" content="https://xyhano.github.io/StickFigure-website/assets/prototype-h753.jpg">
+  <link rel="canonical" href="https://xyhano.github.io/StickFigure-website/">
+  <link rel="stylesheet" href="style.css?v=20261209">
+  <title>StickFigure — Pose-only IoT cameras for privacy-aware edge vision</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#home">StickFigure</a>
+      <nav aria-label="Project navigation">
+        <a href="#system">System</a>
+        <a href="#results">Results</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="project-title">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 id="project-title">StickFigure</h1>
+            <p class="subtitle">Enabling pose-only IoT cameras for privacy-aware edge vision</p>
+            <p class="summary">An indoor camera that estimates human pose on its microcontroller. During monitoring, raw RGB frames stay on the device and are discarded after processing. Only compact 12-joint skeletons leave the camera.</p>
+            <p class="authors"><a href="mailto:xiaoyuanh@connect.hku.hk">Aveline Xiaoyuan Han</a> <span aria-hidden="true">·</span> <a href="https://cswu.me/">Chenshu Wu</a></p>
+            <p class="affiliation">The University of Hong Kong</p>
+            <div class="hero-actions">
+              <a class="button primary" href="https://github.com/aiot-lab/StickFigure">View code on GitHub</a>
+              <a class="button secondary" href="#results">Explore results</a>
+            </div>
+          </div>
+          <figure class="prototype">
+            <img src="assets/prototype-h753.jpg" width="1062" height="619"
+                 alt="StickFigure prototype on a NUCLEO-H753ZI board, annotated with the OV2640 camera, power measurement point, and STM32H753ZIT6.">
+            <figcaption>
+              <strong>NUCLEO-H753ZI prototype</strong>
+              <span>1. OV2640 · 2. Power measurement · 3. STM32H753ZIT6</span>
+            </figcaption>
+          </figure>
+        </div>
+        <dl class="metrics" aria-label="Prototype and pose model specifications">
+          <div><dt>7.72 FPS</dt><dd>Single-person end-to-end throughput</dd></div>
+          <div><dt>259 KB</dt><dd>Peak INT8 activation memory</dd></div>
+          <div><dt>205K</dt><dd>Pose model parameters</dd></div>
+          <div><dt>76 B</dt><dd>Per exported skeleton</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap section" id="system" aria-labelledby="system-title">
+      <div class="section-heading">
+        <h2 id="system-title">How it works</h2>
+        <p>The camera converts each detected person into joint coordinates. Downstream applications use sequences of these coordinates to recognize activities.</p>
+      </div>
+      <ol class="pipeline" aria-label="Inference pipeline">
+        <li><span class="stage-label">On the camera</span><h3>Capture and detect</h3><p>The OV2640 supplies 144 × 144 RGB565 frames. The INT8 person detector refreshes crops every fifth processed frame while tracking people.</p></li>
+        <li><span class="stage-label">On the camera</span><h3>Estimate pose</h3><p>A shared activation buffer serves the detector and pose model. The pose model decodes 12 joint locations from spatial maps.</p></li>
+        <li><span class="stage-label">Off the camera</span><h3>Recognize activities</h3><p>A 76-byte SFSK record carries joint locations, confidence and validity. Downstream recognizers use the skeleton stream as input.</p></li>
+      </ol>
+      <div class="design-grid">
+        <article><h3>Activation-aware backbone</h3><p>Early, high-resolution layers stay narrow. Later layers add channels after spatial downsampling to keep peak SRAM use within the MCU budget.</p></article>
+        <article><h3>Spatial distal readout</h3><p>The readout combines early and late features into joint maps. Local peak refinement preserves spatial detail for elbows and wrists.</p></article>
+        <article><h3>Mixed-source, sensor-aware training</h3><p>NTU RGB+D 60, COCO and MPII supply varied poses and scenes. Sensor augmentations mimic the camera pipeline and support deployment in new rooms without collecting on-site training images.</p></article>
+      </div>
+    </section>
+
+    <section class="results-band" id="results" aria-labelledby="results-title">
+      <div class="wrap section">
+        <div class="section-heading">
+          <h2 id="results-title">Evaluation</h2>
+          <p>The study covers five pose benchmarks, nine public datasets for activity recognition, and deployment in three rooms.</p>
+        </div>
+        <div class="results-grid">
+          <section class="result-card" aria-labelledby="pose-results">
+            <h3 id="pose-results">Pose accuracy</h3>
+            <table>
+              <caption>PCK@0.10 (%), means across three training seeds</caption>
+              <thead><tr><th scope="col">Dataset</th><th scope="col">XiNet Pose</th><th scope="col">StickFigure</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">NTU RGB+D 60</th><td>80.03</td><td><strong>84.32</strong></td></tr>
+                <tr><th scope="row">PKU-MMD</th><td>82.37</td><td><strong>86.05</strong></td></tr>
+                <tr><th scope="row">Penn Action</th><td>68.86</td><td><strong>75.64</strong></td></tr>
+                <tr><th scope="row">JHMDB</th><td>55.79</td><td><strong>62.05</strong></td></tr>
+                <tr><th scope="row">UCF101</th><td>60.96</td><td><strong>65.91</strong></td></tr>
+              </tbody>
+            </table>
+            <p class="note">XiNet Pose is the stronger trained MCU baseline on these five datasets. Penn Action, JHMDB and UCF101 were unseen during pose training. UCF101 uses pseudo-labels.</p>
+          </section>
+          <div class="result-stack">
+            <article class="result-card">
+              <h3>On-device inference</h3>
+              <p>The single-person pipeline averages <strong>129.5 ms per frame</strong> on STM32H753, including detection every fifth processed frame. The pose pass alone takes 107.2 ms at the median.</p>
+            </article>
+            <article class="result-card">
+              <h3>Deployment in new rooms</h3>
+              <p>The on-board pipeline reaches <strong>90.7–95.6% PCK@0.10</strong> across three rooms using manually reviewed RTMPose-M pseudo-labels as references.</p>
+            </article>
+            <article class="result-card">
+              <h3>Downstream activity recognition</h3>
+              <p>With CTR-GCN, StickFigure improves top-1 accuracy by <strong>1.3–7.1 percentage points</strong> over the stronger trained MCU baseline across the nine datasets.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="resources" aria-labelledby="resources-title">
+      <div class="section-heading">
+        <h2 id="resources-title">Code and reproduction</h2>
+        <p>The artifact includes runnable ONNX inference, buildable STM32 firmware and training and evaluation code. Re-running the full benchmarks requires datasets and experiment inputs.</p>
+      </div>
+      <div class="resource-grid">
+        <a class="resource" href="https://github.com/aiot-lab/StickFigure#quick-start">
+          <strong>Run on a computer</strong><span>CPU inference smoke test and ONNX models</span>
+        </a>
+        <a class="resource" href="https://github.com/aiot-lab/StickFigure/blob/main/firmware/README.md">
+          <strong>Build the firmware</strong><span>STM32 toolchain, OV2640 and UART setup</span>
+        </a>
+        <a class="resource" href="https://github.com/aiot-lab/StickFigure/blob/main/REPRODUCING.md">
+          <strong>Train and evaluate</strong><span>Dependencies, dataset preparation and commands</span>
+        </a>
+      </div>
+      <details class="archive" id="archive">
+        <summary>Earlier project materials</summary>
+        <p>These materials describe an earlier version of StickFigure, with a different pose refinement method and evaluation.</p>
+        <ul>
+          <li><a href="https://arxiv.org/abs/2610.34130v1">October 2026 preprint (arXiv v1)</a></li>
+          <li><a href="assets/StickFigure-WiP-Poster.pdf">Work-in-progress poster (PDF)</a></li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>StickFigure · HKU AIoT Lab</span>
+      <a href="https://github.com/aiot-lab/StickFigure">GitHub repository</a>
+    </div>
+  </footer>
+</body>
+</html>

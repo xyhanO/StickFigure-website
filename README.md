@@ -1,18 +1,14 @@
-# StickFigure
+# StickFigure project website
 
-Project website for **StickFigure: Enabling Pose-Only IoT Cameras for Privacy-Preserving Edge Vision**, by Aveline Xiaoyuan Han and Chenshu Wu, The University of Hong Kong.
+Project page for **StickFigure: Enabling Pose-Only IoT Cameras for Privacy-Aware Edge Vision** by Aveline Xiaoyuan Han and Chenshu Wu, The University of Hong Kong.
 
-## Publish
+[Live project page](https://xyhano.github.io/StickFigure-website/) · [Code and models](https://github.com/aiot-lab/StickFigure)
 
-In repository Settings → Pages, select **Deploy from a branch**, **main**, **/ (root)**, and Save.
+GitHub Pages serves the site from the root of the `main` branch.
 
-Project URL: https://xyhano.github.io/StickFigure-website/
+- `index.html` contains the current project description, benchmark results and artifact links.
+- `style.css` contains the responsive layout.
+- `assets/prototype-h753.jpg` shows the STM32H753 and OV2640 prototype from the current manuscript.
+- The archive on the project page links to the October 2026 preprint and WiP poster.
 
-## Edit
-
-- `index.html`: page content
-- `style.css`: styles and responsive layout
-- `script.js`: figure viewer
-- `assets/`: figures, demo concept image, and paper PDF
-
-All links use relative paths so this site works under `/StickFigure-website/`.
+To preview locally, run `python3 -m http.server 8000` from the repository root and open `http://localhost:8000/`.
