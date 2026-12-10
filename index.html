@@ -9,7 +9,7 @@
   <meta property="og:description" content="On-camera pose estimation on STM32H753, with a compact skeleton stream for downstream activity recognition.">
   <meta property="og:image" content="https://xyhano.github.io/StickFigure-website/assets/camera-to-skeleton.webp">
   <link rel="canonical" href="https://xyhano.github.io/StickFigure-website/">
-  <link rel="stylesheet" href="style.css?v=motivation-20261210">
+  <link rel="stylesheet" href="style.css?v=privacy-motivation-20261210">
   <title>StickFigure — Pose-only IoT cameras for privacy-aware edge vision</title>
 </head>
 <body>
@@ -50,53 +50,75 @@
       </div>
     </section>
 
-    <section class="tinted section" id="motivation" aria-labelledby="motivation-title">
+    <section class="tinted section motivation-section" id="motivation" aria-labelledby="motivation-title">
       <div class="wrap">
         <div class="section-heading">
-          <h2 id="motivation-title">Why a pose-only camera?</h2>
-          <p>Indoor activity sensing can help people live independently. Sending full video from private rooms exposes far more than activity recognition needs.</p>
+          <h2 id="motivation-title">Keep the motion. Leave the identity.</h2>
+          <p>Indoor activity recognition can help people live independently. Yet a camera also captures who is there and how their home looks.</p>
         </div>
-        <div class="motivation-grid">
-          <article class="motivation-card privacy-card">
-            <span class="motivation-index">01 / PRIVACY</span>
-            <h3>Protect privacy at capture</h3>
-            <p>Video reveals faces, clothing and the home. Access controls still leave footage in the system.</p>
-            <div class="privacy-flow" aria-label="Video exposes the room. A pose skeleton preserves body movement.">
-              <div><strong>RGB video</strong><span>Face · clothing · room</span></div>
-              <span class="flow-arrow" aria-hidden="true">→</span>
-              <div><strong>12-joint pose</strong><span>Body movement</span></div>
+
+        <h3 class="motivation-subtitle">Privacy approaches leave different trade-offs</h3>
+        <div class="approach-grid">
+          <article class="approach-card">
+            <span class="approach-number">01</span>
+            <div>
+              <h4>Protect video after capture</h4>
+              <p class="approach-tags">Access controls · Trusted execution · Private queries</p>
+              <p>The footage still exists, and privacy depends on who can access it.</p>
             </div>
           </article>
-
-          <article class="motivation-card">
-            <span class="motivation-index">02 / COMPUTE</span>
-            <h3>Fit a tiny camera</h3>
-            <p>On the STM32H753, model weights must fit in 2 MB Flash and live activations in about 1 MB SRAM.</p>
-            <div class="budget-chart" role="img" aria-label="Model budgets on STM32H753: MoveNet weights 2.4 MB and YOLOv8n-Pose weights 3.4 MB both exceed 2 MB Flash. MoveNet activations need 1.1 MB and YOLOv8n-Pose needs 6.3 MB, exceeding 1 MB SRAM.">
-              <div class="budget-heading"><span>Model</span><span>Flash · 2 MB limit</span><span>SRAM · 1 MB limit</span></div>
-              <div class="budget-row"><strong>MoveNet</strong><span class="budget-value">2.4 MB</span><span class="budget-track"><i style="--amount:70.6%;--limit:58.8%"></i></span><span class="budget-value">1.1 MB</span><span class="budget-track"><i style="--amount:17.5%;--limit:15.9%"></i></span></div>
-              <div class="budget-row"><strong>YOLOv8n<br>Pose</strong><span class="budget-value">3.4 MB</span><span class="budget-track"><i style="--amount:100%;--limit:58.8%"></i></span><span class="budget-value">6.3 MB</span><span class="budget-track"><i style="--amount:100%;--limit:15.9%"></i></span></div>
+          <article class="approach-card">
+            <span class="approach-number">02</span>
+            <div>
+              <h4>Degrade the image</h4>
+              <p class="approach-tags">Low resolution · Custom optics · Lens covers</p>
+              <p>Even tiny images can reveal identity. On 20 NTU RGB+D subjects, a person-ID classifier reached up to <strong>99.6%</strong> from 36 × 20-pixel RGB frames (5% chance).</p>
             </div>
-            <p class="chart-note">Both models exceed the board’s memory limits.</p>
           </article>
-
-          <article class="motivation-card">
-            <span class="motivation-index">03 / ACCURACY</span>
-            <h3>Keep fine motion, generalize</h3>
-            <p>Compression hurts small joints like wrists, and indoor scenes can differ from training data.</p>
-            <div class="shift-chart" role="img" aria-label="Pose models trained on NTU score 83 percent on NTU, 14 percent on unseen JHMDB and 18 percent on unseen Penn Action with Tiny MobileNet. XiNet scores 82, 16 and 23 percent respectively. PCK at 0.10.">
-              <div class="shift-head"><span>Model</span><span>NTU<br>(train)</span><span>JHMDB</span><span>Penn</span></div>
-              <div class="shift-row"><span>Tiny MobileNet</span><strong>83</strong><strong class="shift-low">14</strong><strong class="shift-low">18</strong></div>
-              <div class="shift-row"><span>XiNet</span><strong>82</strong><strong class="shift-low">16</strong><strong class="shift-low">23</strong></div>
-              <div class="shift-scale"><span style="--pct:83%"></span><span style="--pct:82%"></span></div>
-              <p class="shift-foot">PCK@0.10 (%) · both holdouts unseen in training</p>
+          <article class="approach-card">
+            <span class="approach-number">03</span>
+            <div>
+              <h4>Send labels or learned features</h4>
+              <p class="approach-tags">Activity label · Intermediate representation</p>
+              <p>A label serves one task. A learned feature may be hard to interpret and can be inverted.</p>
             </div>
-            <p class="chart-note">Tiny models can miss a raised wrist by over <strong>0.3 body diagonals</strong>.</p>
+          </article>
+          <article class="approach-card">
+            <span class="approach-number">04</span>
+            <div>
+              <h4>Choose another sensing modality</h4>
+              <p class="modality-chips"><span>Wi-Fi</span><span>mmWave</span><span>Thermal</span></p>
+              <p>These systems can recover body pose or shape, with their own dedicated sensors.</p>
+            </div>
           </article>
         </div>
-        <div class="motivation-goal">
-          <strong>Design goal</strong>
-          <span>Estimate pose on-device, discard each RGB frame, and export a compact, readable skeleton.</span>
+
+        <div class="recognition-need">
+          <div class="recognition-copy">
+            <span class="eyebrow">WHAT ACTIVITY RECOGNITION NEEDS</span>
+            <h3>Body joints moving over time</h3>
+            <p>For downstream activity recognition, faces, clothing and room details are unnecessary. The useful signal is how body joints are arranged and move over time.</p>
+          </div>
+          <div class="signal-compare" role="img" aria-label="Video contains identity, appearance and movement. A 12-joint skeleton retains body movement for downstream activity recognition.">
+            <div class="signal-video"><strong>RGB video</strong><span>Identity · Appearance · Motion</span></div>
+            <span class="signal-arrow" aria-hidden="true">→</span>
+            <div class="signal-skeleton"><strong>12-joint skeleton</strong><span>Body motion across frames</span></div>
+          </div>
+        </div>
+
+        <div class="pose-only-callout">
+          <span class="eyebrow">THE IDEA</span>
+          <h3>A pose-only camera</h3>
+          <p>Estimate pose on the camera. Discard each raw frame. Export only the skeleton.</p>
+        </div>
+
+        <div class="quality-section">
+          <h3 class="motivation-subtitle">What makes that camera useful?</h3>
+          <div class="quality-grid">
+            <article><span>01</span><h4>Accurate</h4><p>Preserve fine joints, especially fast, small wrists and elbows.</p></article>
+            <article><span>02</span><h4>Real-time</h4><p>Run continuously within a low-cost camera’s on-device budget.</p></article>
+            <article><span>03</span><h4>Generalizable</h4><p>Work in new rooms without collecting home images or calibrating on site.</p></article>
+          </div>
         </div>
       </div>
     </section>
