@@ -9,7 +9,7 @@
   <meta property="og:description" content="On-camera pose estimation on STM32H753, with a compact skeleton stream for downstream activity recognition.">
   <meta property="og:image" content="https://xyhano.github.io/StickFigure-website/assets/camera-to-skeleton.webp">
   <link rel="canonical" href="https://xyhano.github.io/StickFigure-website/">
-  <link rel="stylesheet" href="style.css?v=illustrated-20261209">
+  <link rel="stylesheet" href="style.css?v=motivation-20261210">
   <title>StickFigure — Pose-only IoT cameras for privacy-aware edge vision</title>
 </head>
 <body>
@@ -18,6 +18,7 @@
     <div class="wrap header-inner">
       <a class="wordmark" href="#home">StickFigure</a>
       <nav aria-label="Project navigation">
+        <a href="#motivation">Motivation</a>
         <a href="#system">System</a>
         <a href="#prototype">Prototype</a>
         <a href="#design">Design</a>
@@ -46,6 +47,57 @@
                alt="Schematic of an indoor RGB frame transformed on-device into a 12-joint skeleton. The frame is discarded after processing, and the exported skeleton takes 76 bytes per detected person.">
           <figcaption>Illustration of the camera’s input and exported data.</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="tinted section" id="motivation" aria-labelledby="motivation-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="motivation-title">Why a pose-only camera?</h2>
+          <p>Indoor activity sensing can help people live independently. Sending full video from private rooms exposes far more than activity recognition needs.</p>
+        </div>
+        <div class="motivation-grid">
+          <article class="motivation-card privacy-card">
+            <span class="motivation-index">01 / PRIVACY</span>
+            <h3>Protect privacy at capture</h3>
+            <p>Video reveals faces, clothing and the home. Access controls still leave footage in the system.</p>
+            <div class="privacy-flow" aria-label="Video exposes the room. A pose skeleton preserves body movement.">
+              <div><strong>RGB video</strong><span>Face · clothing · room</span></div>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <div><strong>12-joint pose</strong><span>Body movement</span></div>
+            </div>
+          </article>
+
+          <article class="motivation-card">
+            <span class="motivation-index">02 / COMPUTE</span>
+            <h3>Fit a tiny camera</h3>
+            <p>On the STM32H753, model weights must fit in 2 MB Flash and live activations in about 1 MB SRAM.</p>
+            <div class="budget-chart" role="img" aria-label="Model budgets on STM32H753: MoveNet weights 2.4 MB and YOLOv8n-Pose weights 3.4 MB both exceed 2 MB Flash. MoveNet activations need 1.1 MB and YOLOv8n-Pose needs 6.3 MB, exceeding 1 MB SRAM.">
+              <div class="budget-heading"><span>Model</span><span>Flash · 2 MB limit</span><span>SRAM · 1 MB limit</span></div>
+              <div class="budget-row"><strong>MoveNet</strong><span class="budget-value">2.4 MB</span><span class="budget-track"><i style="--amount:70.6%;--limit:58.8%"></i></span><span class="budget-value">1.1 MB</span><span class="budget-track"><i style="--amount:17.5%;--limit:15.9%"></i></span></div>
+              <div class="budget-row"><strong>YOLOv8n<br>Pose</strong><span class="budget-value">3.4 MB</span><span class="budget-track"><i style="--amount:100%;--limit:58.8%"></i></span><span class="budget-value">6.3 MB</span><span class="budget-track"><i style="--amount:100%;--limit:15.9%"></i></span></div>
+            </div>
+            <p class="chart-note">Both models exceed the board’s memory limits.</p>
+          </article>
+
+          <article class="motivation-card">
+            <span class="motivation-index">03 / ACCURACY</span>
+            <h3>Keep fine motion, generalize</h3>
+            <p>Compression hurts small joints like wrists, and indoor scenes can differ from training data.</p>
+            <div class="shift-chart" role="img" aria-label="Pose models trained on NTU score 83 percent on NTU, 14 percent on unseen JHMDB and 18 percent on unseen Penn Action with Tiny MobileNet. XiNet scores 82, 16 and 23 percent respectively. PCK at 0.10.">
+              <div class="shift-head"><span>Model</span><span>NTU<br>(train)</span><span>JHMDB</span><span>Penn</span></div>
+              <div class="shift-row"><span>Tiny MobileNet</span><strong>83</strong><strong class="shift-low">14</strong><strong class="shift-low">18</strong></div>
+              <div class="shift-row"><span>XiNet</span><strong>82</strong><strong class="shift-low">16</strong><strong class="shift-low">23</strong></div>
+              <div class="shift-scale"><span style="--pct:83%"></span><span style="--pct:82%"></span></div>
+              <p class="shift-foot">PCK@0.10 (%) · both holdouts unseen in training</p>
+            </div>
+            <p class="chart-note">Tiny models can miss a raised wrist by over <strong>0.3 body diagonals</strong>.</p>
+          </article>
+        </div>
+        <div class="motivation-goal">
+          <strong>Design goal</strong>
+          <span>Estimate pose on-device, discard each RGB frame, and export a compact, readable skeleton.</span>
+        </div>
       </div>
     </section>
 
