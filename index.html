@@ -9,7 +9,7 @@
   <meta property="og:description" content="On-camera pose estimation on STM32H753, with a compact skeleton stream for downstream activity recognition.">
   <meta property="og:image" content="https://xyhano.github.io/StickFigure-website/assets/camera-to-skeleton.webp">
   <link rel="canonical" href="https://xyhano.github.io/StickFigure-website/">
-  <link rel="stylesheet" href="style.css?v=motivation-visuals-20261210">
+  <link rel="stylesheet" href="style.css?v=privacy-motivation-20261210">
   <title>StickFigure — Pose-only IoT cameras for privacy-aware edge vision</title>
 </head>
 <body>
@@ -53,57 +53,51 @@
     <section class="tinted section motivation-section" id="motivation" aria-labelledby="motivation-title">
       <div class="wrap">
         <div class="section-heading">
-          <h2 id="motivation-title">Motivation</h2>
-          <p>Indoor activity recognition can help people live independently. A camera also captures personal details that the task does not require.</p>
+          <h2 id="motivation-title">Keep the motion. Leave the identity.</h2>
+          <p>Indoor activity recognition can help people live independently. Yet a camera also captures who is there and how their home looks.</p>
         </div>
 
-        <h3 class="motivation-subtitle">Privacy approaches</h3>
+        <h3 class="motivation-subtitle">Privacy approaches leave different trade-offs</h3>
         <div class="approach-grid">
           <article class="approach-card">
-            <figure class="approach-visual">
-              <img src="assets/privacy-video.webp" width="960" height="300" loading="lazy" decoding="async"
-                   alt="Three captured indoor video frames move to stored footage behind an access-control lock.">
-            </figure>
-            <h4>Video protection</h4>
-            <p class="approach-tags">Access control · Trusted execution · Private queries</p>
-            <p>These methods protect video after capture. The footage still exists and privacy depends on who can access it.</p>
+            <span class="approach-number">01</span>
+            <div>
+              <h4>Protect video after capture</h4>
+              <p class="approach-tags">Access controls · Trusted execution · Private queries</p>
+              <p>The footage still exists, and privacy depends on who can access it.</p>
+            </div>
           </article>
-
           <article class="approach-card">
-            <figure class="approach-visual">
-              <img src="assets/privacy-low-resolution.webp" width="960" height="300" loading="lazy" decoding="async"
-                   alt="A coarse 36 by 20 pixel human image still leads to a personal identity card.">
-            </figure>
-            <h4>Low-resolution video</h4>
-            <p class="approach-tags">Downsampling · Custom optics · Lens covers</p>
-            <p>On 20 NTU RGB+D subjects, a small person-ID classifier reached up to <strong>99.6%</strong> accuracy from 36 × 20-pixel RGB frames (5% chance).</p>
+            <span class="approach-number">02</span>
+            <div>
+              <h4>Degrade the image</h4>
+              <p class="approach-tags">Low resolution · Custom optics · Lens covers</p>
+              <p>Even tiny images can reveal identity. On 20 NTU RGB+D subjects, a person-ID classifier reached up to <strong>99.6%</strong> from 36 × 20-pixel RGB frames (5% chance).</p>
+            </div>
           </article>
-
           <article class="approach-card">
-            <figure class="approach-visual">
-              <img src="assets/privacy-labels-features.webp" width="960" height="300" loading="lazy" decoding="async"
-                   alt="An image becomes a single activity label or learned features that can be inverted to recover visual information.">
-            </figure>
-            <h4>Labels and learned features</h4>
-            <p class="approach-tags">Activity label · Intermediate features</p>
-            <p>A task label serves one task. Intermediate features can be hard to inspect and may be inverted.</p>
+            <span class="approach-number">03</span>
+            <div>
+              <h4>Send labels or learned features</h4>
+              <p class="approach-tags">Activity label · Intermediate representation</p>
+              <p>A label serves one task. A learned feature may be hard to interpret and can be inverted.</p>
+            </div>
           </article>
-
           <article class="approach-card">
-            <figure class="approach-visual">
-              <img src="assets/privacy-sensing-modalities.webp" width="960" height="300" loading="lazy" decoding="async"
-                   alt="Wi-Fi, millimeter-wave and thermal sensors each produce a human body-pose representation.">
-            </figure>
-            <h4>Other sensing modalities</h4>
-            <p class="approach-tags">Wi-Fi · mmWave · Thermal</p>
-            <p>These modalities can produce body poses or shapes using dedicated sensing hardware.</p>
+            <span class="approach-number">04</span>
+            <div>
+              <h4>Choose another sensing modality</h4>
+              <p class="modality-chips"><span>Wi-Fi</span><span>mmWave</span><span>Thermal</span></p>
+              <p>These systems can recover body pose or shape, with their own dedicated sensors.</p>
+            </div>
           </article>
         </div>
 
         <div class="recognition-need">
           <div class="recognition-copy">
-            <h3>Activity recognition</h3>
-            <p>Downstream recognition needs joint positions and how they move over time. It does not need faces, clothing or room details.</p>
+            <span class="eyebrow">WHAT ACTIVITY RECOGNITION NEEDS</span>
+            <h3>Body joints moving over time</h3>
+            <p>For downstream activity recognition, faces, clothing and room details are unnecessary. The useful signal is how body joints are arranged and move over time.</p>
           </div>
           <div class="signal-compare" role="img" aria-label="Video contains identity, appearance and movement. A 12-joint skeleton retains body movement for downstream activity recognition.">
             <div class="signal-video"><strong>RGB video</strong><span>Identity · Appearance · Motion</span></div>
@@ -113,16 +107,17 @@
         </div>
 
         <div class="pose-only-callout">
-          <h3>Pose-only camera</h3>
-          <p>Estimate pose on-device. Discard each RGB frame. Export only the skeleton.</p>
+          <span class="eyebrow">THE IDEA</span>
+          <h3>A pose-only camera</h3>
+          <p>Estimate pose on the camera. Discard each raw frame. Export only the skeleton.</p>
         </div>
 
         <div class="quality-section">
-          <h3 class="motivation-subtitle">Camera requirements</h3>
+          <h3 class="motivation-subtitle">What makes that camera useful?</h3>
           <div class="quality-grid">
-            <article><h4>Accurate</h4><p>Preserve fine joints, especially fast, small wrists and elbows.</p></article>
-            <article><h4>Real-time</h4><p>Run continuously within a low-cost camera’s on-device budget.</p></article>
-            <article><h4>Generalize</h4><p>Work in new rooms without collecting home images or calibrating on site.</p></article>
+            <article><span>01</span><h4>Accurate</h4><p>Preserve fine joints, especially fast, small wrists and elbows.</p></article>
+            <article><span>02</span><h4>Real-time</h4><p>Run continuously within a low-cost camera’s on-device budget.</p></article>
+            <article><span>03</span><h4>Generalizable</h4><p>Work in new rooms without collecting home images or calibrating on site.</p></article>
           </div>
         </div>
       </div>
