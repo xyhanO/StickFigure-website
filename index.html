@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7f2">
+  <meta name="theme-color" content="#f8f7ed">
   <meta name="description" content="StickFigure turns camera frames into 12-joint skeleton streams on an STM32 microcontroller for privacy-aware indoor sensing.">
   <meta property="og:title" content="StickFigure — Pose-only IoT cameras">
   <meta property="og:description" content="On-camera pose estimation on STM32H753, with a compact skeleton stream for downstream activity recognition.">
   <meta property="og:image" content="https://xyhano.github.io/StickFigure-website/assets/camera-to-skeleton.webp">
   <link rel="canonical" href="https://xyhano.github.io/StickFigure-website/">
-  <link rel="stylesheet" href="style.css?v=privacy-motivation-20261210">
+  <link rel="stylesheet" href="style.css?v=prototype-cutaway-20261211">
   <title>StickFigure — Pose-only IoT cameras for privacy-aware edge vision</title>
 </head>
 <body>
@@ -19,7 +19,6 @@
       <a class="wordmark" href="#home">StickFigure</a>
       <nav aria-label="Project navigation">
         <a href="#motivation">Motivation</a>
-        <a href="#system">System</a>
         <a href="#prototype">Prototype</a>
         <a href="#design">Design</a>
         <a href="#results">Results</a>
@@ -34,7 +33,6 @@
         <div>
           <h1 id="project-title">StickFigure</h1>
           <p class="subtitle">Enabling pose-only IoT cameras for privacy-aware edge vision</p>
-          <p class="summary">StickFigure estimates pose on the camera’s microcontroller. During monitoring, it discards RGB frames on-device and streams only 12-joint skeletons.</p>
           <p class="authors"><a href="mailto:xiaoyuanh@connect.hku.hk">Aveline Xiaoyuan Han</a> <span aria-hidden="true">·</span> <a href="https://cswu.me/">Chenshu Wu</a></p>
           <p class="affiliation">The University of Hong Kong</p>
           <div class="hero-actions">
@@ -43,9 +41,19 @@
           </div>
         </div>
         <figure class="hero-figure">
-          <img src="assets/camera-to-skeleton.webp" width="1040" height="644" fetchpriority="high"
-               alt="Schematic of an indoor RGB frame transformed on-device into a 12-joint skeleton. The frame is discarded after processing, and the exported skeleton takes 76 bytes per detected person.">
-          <figcaption>Illustration of the camera’s input and exported data.</figcaption>
+          <div class="hero-comparison">
+            <div class="hero-panel hero-panel-rgb">
+              <img src="assets/shin-chan-rgb.webp" width="840" height="840" fetchpriority="high"
+                   alt="Crayon Shin-chan waves while balancing on one leg in a living room.">
+              <div class="hero-panel-label"><strong>RGB frame</strong><span>Discarded on camera</span></div>
+            </div>
+            <span class="hero-transform" aria-hidden="true">→</span>
+            <div class="hero-panel hero-panel-pose">
+              <img src="assets/shin-chan-skeleton.webp" width="840" height="840"
+                   alt="Twelve connected joint markers trace Shin-chan’s raised hand and bent leg in the same pose.">
+              <div class="hero-panel-label"><strong>12-joint skeleton</strong><span>76 bytes per person</span></div>
+            </div>
+          </div>
         </figure>
       </div>
     </section>
@@ -53,96 +61,145 @@
     <section class="tinted section motivation-section" id="motivation" aria-labelledby="motivation-title">
       <div class="wrap">
         <div class="section-heading">
-          <h2 id="motivation-title">Keep the motion. Leave the identity.</h2>
-          <p>Indoor activity recognition can help people live independently. Yet a camera also captures who is there and how their home looks.</p>
+          <h2 id="motivation-title">Motivation</h2>
+          <p>Indoor cameras see more than movement: faces, clothing and the home itself.</p>
         </div>
 
-        <h3 class="motivation-subtitle">Privacy approaches leave different trade-offs</h3>
+        <h3 class="motivation-subtitle">Privacy approaches</h3>
         <div class="approach-grid">
           <article class="approach-card">
-            <span class="approach-number">01</span>
-            <div>
-              <h4>Protect video after capture</h4>
-              <p class="approach-tags">Access controls · Trusted execution · Private queries</p>
-              <p>The footage still exists, and privacy depends on who can access it.</p>
-            </div>
+            <figure class="approach-visual">
+              <img src="assets/privacy-video.svg" width="960" height="300" loading="lazy" decoding="async"
+                   alt="An RGB frame of Shin-chan stacking blocks moves to storage behind an access control lock.">
+              <img class="approach-scene approach-scene-video" src="assets/motivation-shin-chan-blocks.webp"
+                   width="288" height="216" loading="lazy" decoding="async" alt="">
+            </figure>
+            <h4>Video protection</h4>
+            <p>Encryption and access controls protect stored footage. Video is still collected and retained.</p>
           </article>
+
           <article class="approach-card">
-            <span class="approach-number">02</span>
-            <div>
-              <h4>Degrade the image</h4>
-              <p class="approach-tags">Low resolution · Custom optics · Lens covers</p>
-              <p>Even tiny images can reveal identity. On 20 NTU RGB+D subjects, a person-ID classifier reached up to <strong>99.6%</strong> from 36 × 20-pixel RGB frames (5% chance).</p>
-            </div>
+            <figure class="approach-visual">
+              <img src="assets/privacy-low-resolution.svg" width="960" height="300" loading="lazy" decoding="async"
+                   alt="A 36 by 20 pixel illustration of Shin-chan dancing still contains recognizable visual cues.">
+              <img class="approach-scene approach-scene-pixels" src="assets/motivation-shin-chan-36x20.png"
+                   width="36" height="20" loading="lazy" decoding="async" alt="">
+              <img class="approach-scene approach-scene-identity" src="assets/motivation-shin-chan-dance-portrait.webp"
+                   width="206" height="206" loading="lazy" decoding="async" alt="">
+            </figure>
+            <h4>Low-resolution video</h4>
+            <p>In a separate NTU experiment, a classifier identified 20 subjects from 36 × 20-pixel frames with up to <strong>99.6%</strong> accuracy (5% chance).</p>
           </article>
+
           <article class="approach-card">
-            <span class="approach-number">03</span>
-            <div>
-              <h4>Send labels or learned features</h4>
-              <p class="approach-tags">Activity label · Intermediate representation</p>
-              <p>A label serves one task. A learned feature may be hard to interpret and can be inverted.</p>
-            </div>
+            <figure class="approach-visual">
+              <img src="assets/privacy-labels-features.svg" width="960" height="300" loading="lazy" decoding="async"
+                   alt="Shin-chan reaches for a cushion. The frame illustrates the trade-off between a single activity label and learned features that may reveal the input.">
+              <img class="approach-scene approach-scene-label" src="assets/motivation-shin-chan-reach.webp"
+                   width="240" height="240" loading="lazy" decoding="async" alt="">
+              <img class="approach-scene approach-scene-reconstruction" src="assets/motivation-shin-chan-reach.webp"
+                   width="240" height="240" loading="lazy" decoding="async" alt="">
+            </figure>
+            <h4>Labels and learned features</h4>
+            <p>A task label keeps one answer. Learned features may still reveal the input.</p>
           </article>
+
           <article class="approach-card">
-            <span class="approach-number">04</span>
-            <div>
-              <h4>Choose another sensing modality</h4>
-              <p class="modality-chips"><span>Wi-Fi</span><span>mmWave</span><span>Thermal</span></p>
-              <p>These systems can recover body pose or shape, with their own dedicated sensors.</p>
-            </div>
+            <figure class="approach-visual">
+              <img src="assets/privacy-sensing-modalities.svg" width="960" height="300" loading="lazy" decoding="async"
+                   alt="Wi-Fi, millimeter-wave and thermal sensors each produce a human body-pose representation.">
+            </figure>
+            <h4>Other sensing modalities</h4>
+            <p>Wi-Fi, mmWave and thermal sensing can show pose, but each needs different hardware.</p>
           </article>
         </div>
 
-        <div class="recognition-need">
+        <div class="recognition-need" id="recognition-flow">
           <div class="recognition-copy">
-            <span class="eyebrow">WHAT ACTIVITY RECOGNITION NEEDS</span>
-            <h3>Body joints moving over time</h3>
-            <p>For downstream activity recognition, faces, clothing and room details are unnecessary. The useful signal is how body joints are arranged and move over time.</p>
+            <h3>Activity recognition</h3>
+            <p>Shin-chan’s joint movements show when he sits down.</p>
           </div>
-          <div class="signal-compare" role="img" aria-label="Video contains identity, appearance and movement. A 12-joint skeleton retains body movement for downstream activity recognition.">
-            <div class="signal-video"><strong>RGB video</strong><span>Identity · Appearance · Motion</span></div>
-            <span class="signal-arrow" aria-hidden="true">→</span>
-            <div class="signal-skeleton"><strong>12-joint skeleton</strong><span>Body motion across frames</span></div>
+          <div class="recognition-flow">
+            <div class="recognition-input">
+              <h4>RGB video</h4>
+              <div class="recognition-frame">
+                <img src="assets/motivation-rgb-seated.webp" width="1050" height="700" loading="lazy" decoding="async"
+                     alt="Illustrated RGB frame showing Shin-chan seated in a chair, with his face, red shirt and living room visible.">
+                <ul class="recognition-details" aria-hidden="true">
+                  <li class="detail-face">Face</li>
+                  <li class="detail-clothing">Clothing</li>
+                  <li class="detail-room">Room details</li>
+                </ul>
+              </div>
+              <p>Frames discarded on the camera.</p>
+            </div>
+            <div class="recognition-transform">
+              <span>Pose-only camera</span>
+              <span class="recognition-arrow" aria-hidden="true">→</span>
+            </div>
+            <figure class="recognition-output">
+              <h4>12-joint skeleton stream</h4>
+              <img src="assets/sit-pose-sequence.webp" width="2160" height="512" loading="lazy" decoding="async"
+                   alt="Three illustrated skeleton frames show Shin-chan standing, lowering himself, and sitting.">
+              <figcaption>
+                <div class="recognition-stages" aria-hidden="true">
+                  <span>Standing</span><span>Lowering</span><span>Seated</span>
+                </div>
+                <p>Joint positions sent to the activity recognizer.</p>
+              </figcaption>
+            </figure>
           </div>
-        </div>
-
-        <div class="pose-only-callout">
-          <span class="eyebrow">THE IDEA</span>
-          <h3>A pose-only camera</h3>
-          <p>Estimate pose on the camera. Discard each raw frame. Export only the skeleton.</p>
         </div>
 
         <div class="quality-section">
-          <h3 class="motivation-subtitle">What makes that camera useful?</h3>
+          <h3 class="motivation-subtitle">Camera requirements</h3>
           <div class="quality-grid">
-            <article><span>01</span><h4>Accurate</h4><p>Preserve fine joints, especially fast, small wrists and elbows.</p></article>
-            <article><span>02</span><h4>Real-time</h4><p>Run continuously within a low-cost camera’s on-device budget.</p></article>
-            <article><span>03</span><h4>Generalizable</h4><p>Work in new rooms without collecting home images or calibrating on site.</p></article>
+            <article>
+              <div class="quality-visual quality-pair" role="group" aria-label="An illustrated RGB frame of Shin-chan and the corresponding 12-joint pose.">
+                <figure>
+                  <img src="assets/requirement-shin-chan-accurate.webp" width="420" height="420" loading="lazy" decoding="async"
+                       alt="Shin-chan flexes both arms with his elbows bent and wrists raised.">
+                  <figcaption>RGB frame</figcaption>
+                </figure>
+                <span class="quality-arrow" aria-hidden="true">→</span>
+                <figure>
+                  <img src="assets/requirement-shin-chan-accuracy-pose.webp" width="420" height="420" loading="lazy" decoding="async"
+                       alt="A matching 12-joint skeleton with circles highlighting both elbows and wrists.">
+                  <figcaption>12-joint pose</figcaption>
+                </figure>
+              </div>
+              <h4>Accurate</h4><p>Locate wrists and elbows precisely.</p>
+            </article>
+            <article>
+              <div class="quality-visual quality-throughput" role="img" aria-label="Measured single-person end-to-end throughput: 7.72 frames per second, nearly eight frames each second.">
+                <div class="throughput-reading"><strong>7.72</strong><span>frames / sec</span></div>
+                <div class="throughput-plot">
+                  <span class="throughput-caption">Processed frames</span>
+                  <div class="throughput-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="throughput-axis"><span>0 s</span><span>1 s</span></div>
+                </div>
+              </div>
+              <h4>Real-time</h4><p>Full pose pipeline, measured end to end.</p>
+            </article>
+            <article>
+              <div class="quality-visual quality-rooms" role="group" aria-label="Shin-chan holds the same pose in three illustrated home settings.">
+                <figure>
+                  <img src="assets/requirement-shin-chan-living-room.webp" width="380" height="380" loading="lazy" decoding="async" alt="Shin-chan beside a green sofa.">
+                  <figcaption>Living room</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/requirement-shin-chan-bedroom.webp" width="380" height="380" loading="lazy" decoding="async" alt="Shin-chan beside a purple bed.">
+                  <figcaption>Bedroom</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/requirement-shin-chan-study.webp" width="380" height="380" loading="lazy" decoding="async" alt="Shin-chan between a bookshelf and a desk.">
+                  <figcaption>Study</figcaption>
+                </figure>
+              </div>
+              <h4>Generalize</h4><p>Adapt to new rooms without pose labels.</p>
+            </article>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="wrap section" id="system" aria-labelledby="system-title">
-      <div class="section-heading">
-        <h2 id="system-title">From frame to skeleton</h2>
-        <p>The camera extracts the pose. An application can use the resulting stream to recognize activities.</p>
-      </div>
-      <div class="pipeline">
-        <section class="camera-stages" aria-labelledby="camera-stages">
-          <h3 class="stage-label" id="camera-stages">On the camera</h3>
-          <div class="steps">
-            <div><h4>Capture and detect</h4><p>144 × 144 RGB565 input. During tracking, detection refreshes every fifth processed frame.</p></div>
-            <span class="flow-arrow" aria-hidden="true">→</span>
-            <div><h4>Estimate pose</h4><p>INT8 inference locates 12 joints per detected person.</p></div>
-          </div>
-        </section>
-        <span class="flow-arrow flow-boundary" aria-hidden="true">→</span>
-        <section class="export-stage" aria-labelledby="export-stage">
-          <h3 class="stage-label" id="export-stage">Exported over UART</h3>
-          <h4>Stream skeletons</h4>
-          <p>A 76-byte SFSK record carries joint coordinates, confidence and validity.</p>
-        </section>
       </div>
     </section>
 
@@ -150,20 +207,25 @@
       <div class="wrap">
         <div class="section-heading">
           <h2 id="prototype-title">On-device prototype</h2>
-          <p>STM32H753 microcontroller with an OV2640 camera.</p>
         </div>
-        <div class="prototype-grid">
-          <figure class="prototype-photo">
+        <div class="prototype-flow" role="group" aria-label="From the evaluation prototype to a commodity camera integration concept">
+          <figure class="prototype-panel">
             <img src="assets/prototype-h753.jpg" width="1062" height="619" loading="lazy" decoding="async"
                  alt="Actual NUCLEO-H753ZI prototype with callouts marking the OV2640 camera, power measurement point and STM32H753ZIT6 chip.">
-            <figcaption>NUCLEO-H753ZI prototype used in the evaluation.</figcaption>
+            <figcaption><strong>Evaluation prototype</strong><span>STM32H753 + OV2640</span></figcaption>
           </figure>
-          <dl class="metrics" aria-label="Measured prototype and pose model specifications">
-            <div><dt>7.72 FPS</dt><dd>Single-person end-to-end throughput</dd></div>
-            <div><dt>259 KB</dt><dd>Peak INT8 activation memory</dd></div>
-            <div><dt>205K</dt><dd>Pose model parameters</dd></div>
-          </dl>
+          <span class="prototype-arrow" aria-hidden="true">→</span>
+          <figure class="prototype-panel">
+            <img src="assets/prototype-commodity-cutaway.webp" width="1200" height="675" loading="lazy" decoding="async"
+                 alt="Conceptual cutaway of a commodity indoor camera with the lens and a compact board for on-device pose estimation fitted inside its enclosure.">
+            <figcaption><strong>Commodity camera</strong><span>Integration concept</span></figcaption>
+          </figure>
         </div>
+        <dl class="metrics" aria-label="Measured prototype and pose model specifications">
+          <div><dt>7.72 FPS</dt><dd>Single-person end-to-end throughput</dd></div>
+          <div><dt>259 KB</dt><dd>Peak INT8 activation memory</dd></div>
+          <div><dt>205K</dt><dd>Pose model parameters</dd></div>
+        </dl>
       </div>
     </section>
 

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#ffefe4"/><stop offset="1" stop-color="#fbe4d5"/></linearGradient><filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#21483c" flood-opacity=".11"/></filter></defs>
+<rect width="960" height="300" fill="url(#bg)"/><circle cx="890" cy="267" r="116" fill="#f2cdbd" opacity=".6"/>
+<g filter="url(#shadow)"><rect x="75" y="55" width="326" height="184" rx="22" fill="#fff"/><rect x="91" y="71" width="294" height="152" rx="12" fill="#fff3e9"/>
+</g>
+<path d="M429 146h98m-18-13 18 13-18 13" fill="none" stroke="#62927d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g filter="url(#shadow)"><rect x="562" y="62" width="326" height="174" rx="22" fill="#fff"/><rect x="584" y="82" width="132" height="134" rx="16" fill="#fce6d8"/>
+ <path d="M741 111h116m-116 24h86m-86 24h102" stroke="#edc8b6" stroke-width="9" stroke-linecap="round"/>
+ <path d="M744 190h79" stroke="#0b7463" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="850" cy="185" r="19" fill="#0b7463"/><path d="M850 176v13m0 7v1" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+</g>
+<text x="113" y="266" fill="#31594b" font-family="Arial,sans-serif" font-size="20" font-weight="700">36 × 20 pixels</text>
+<text x="598" y="266" fill="#31594b" font-family="Arial,sans-serif" font-size="20" font-weight="700">Identity signal remains</text>
+</svg>

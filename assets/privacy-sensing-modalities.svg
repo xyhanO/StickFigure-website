@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f1f6e6"/><stop offset="1" stop-color="#dcead7"/></linearGradient><linearGradient id="heat" x2="0" y2="1"><stop stop-color="#d09262"/><stop offset=".45" stop-color="#b94f48"/><stop offset="1" stop-color="#405d78"/></linearGradient><filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#21483c" flood-opacity=".1"/></filter></defs>
+<rect width="960" height="300" fill="url(#bg)"/><circle cx="860" cy="28" r="112" fill="#daead5" opacity=".7"/>
+<g filter="url(#shadow)">
+ <rect x="55" y="67" width="176" height="148" rx="22" fill="#fff"/><rect x="95" y="152" width="96" height="34" rx="9" fill="#0b7463"/>
+ <circle cx="115" cy="162" r="5" fill="#aaf5cb"/><circle cx="132" cy="162" r="5" fill="#aaf5cb"/>
+ <path d="M115 128c16-19 40-19 56 0M102 112c24-28 62-28 85 0" fill="none" stroke="#61a282" stroke-width="7" stroke-linecap="round"/>
+ <rect x="259" y="67" width="176" height="148" rx="22" fill="#fff"/><circle cx="347" cy="143" r="45" fill="#eaf1d9"/><circle cx="347" cy="143" r="28" fill="#c4d9af"/><circle cx="347" cy="143" r="11" fill="#0b7463"/>
+ <path d="M347 143 386 121M386 121l-7 2m7-2-2 7" fill="none" stroke="#0b7463" stroke-width="4"/>
+ <rect x="463" y="67" width="176" height="148" rx="22" fill="#fff"/>
+ <rect x="490" y="101" width="22" height="82" rx="8" fill="#435f7c"/><rect x="516" y="101" width="22" height="82" rx="8" fill="#588e8f"/><rect x="542" y="101" width="22" height="82" rx="8" fill="#91ad84"/><rect x="568" y="101" width="22" height="82" rx="8" fill="#c3a06b"/><rect x="594" y="101" width="22" height="82" rx="8" fill="#bd6555"/>
+</g>
+<path d="M665 141h86m-18-13 18 13-18 13" fill="none" stroke="#62927d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g filter="url(#shadow)"><rect x="771" y="70" width="140" height="144" rx="22" fill="#0b6458"/>
+ <path d="M835 101l-1 29-12 29m-8-30 41 2m-41-2 8 22 12 11m21-31 6 18 10 12m-49-2 24 13 3 18m-27-31 43 11 2 17" fill="none" stroke="#aaf5cb" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+ <g fill="#fff6dd">
+  <circle cx="835" cy="101" r="11"/>
+  <circle cx="814" cy="129" r="4"/><circle cx="855" cy="131" r="4"/>
+  <circle cx="822" cy="151" r="4"/><circle cx="861" cy="149" r="4"/>
+  <circle cx="834" cy="162" r="4"/><circle cx="871" cy="161" r="4"/>
+  <circle cx="822" cy="159" r="4"/>
+  <circle cx="846" cy="172" r="4"/><circle cx="865" cy="170" r="4"/>
+  <circle cx="849" cy="190" r="4"/><circle cx="867" cy="187" r="4"/>
+ </g>
+</g>
+<text x="91" y="254" fill="#31594b" font-family="Arial,sans-serif" font-size="20" font-weight="700">Wi-Fi</text>
+<text x="299" y="254" fill="#31594b" font-family="Arial,sans-serif" font-size="20" font-weight="700">mmWave</text>
+<text x="509" y="254" fill="#31594b" font-family="Arial,sans-serif" font-size="20" font-weight="700">Thermal</text>
+<text x="796" y="254" fill="#31594b" font-family="Arial,sans-serif" font-size="20" font-weight="700">Body pose</text>
+</svg>
